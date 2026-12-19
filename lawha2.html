@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة — دبابيس وكلام متعلق على الحيطة | Eng Amer Karim · AK125</title>
+<meta name="description" content="لوحة فلين حقيقية: علّق ورقات، حرّكها بإيدك، غيّر لونها، وامسحها — كل حاجة بتتحفظ على جهازك.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer-karim.vercel.app/"]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f1e7;color:#2a2118;line-height:1.7}
+a{color:#8a5a2b}
+header.top{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.95);border-bottom:1px solid #e2d6c3;backdrop-filter:blur(6px)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#e0a96d,#a8632c);box-shadow:0 2px 8px rgba(168,99,44,.35)}
+.brand small{display:block;font-weight:600;font-size:11.5px;color:#7a6852;letter-spacing:.3px}
+nav.main{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav.main a{text-decoration:none;color:#4a3a28;font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid #e2d6c3;background:#fffdf8}
+nav.main a:hover{background:#f2e8d8}
+button.snd{border:1px solid #e2d6c3;background:#fffdf8;border-radius:9px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#4a3a28}
+button.snd[aria-pressed="true"]{background:#a8632c;color:#fff;border-color:#a8632c}
+section{padding:34px 0}
+h2{font-size:24px;margin:0 0 6px}
+p.lead{color:#7a6852;margin:0 0 18px;font-size:15px}
+.card{background:#fffdf8;border:1px solid #e2d6c3;border-radius:16px;box-shadow:0 8px 24px rgba(42,33,24,.08);padding:18px}
+#sceneWrap{border-radius:18px;overflow:hidden;border:1px solid #e2d6c3}
+#sceneCanvas{display:block;width:100%;height:230px}
+#board{position:relative;margin-top:14px;border-radius:14px;overflow:hidden;border:12px solid #a87f4e;box-shadow:inset 0 0 60px rgba(0,0,0,.18),0 10px 30px rgba(42,33,24,.18);background:#c9a878;height:520px;touch-action:none}
+#board .cork{position:absolute;inset:0;background-image:radial-gradient(rgba(120,86,44,.22) 1px,transparent 1px),radial-gradient(rgba(255,240,210,.20) 1px,transparent 1px);background-size:9px 9px,13px 13px;background-position:0 0,5px 5px}
+.note{position:absolute;width:172px;min-height:132px;padding:14px 12px 10px;border-radius:3px;box-shadow:0 6px 14px rgba(42,33,24,.25);cursor:grab;user-select:none;display:flex;flex-direction:column;justify-content:space-between}
+.note:active{cursor:grabbing}
+.note .body{font-size:13.5px;white-space:pre-wrap;overflow:hidden;line-height:1.5;max-height:80px}
+.note .foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:rgba(42,33,24,.55);margin-top:8px}
+.note .pin{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8b8b,#a51f1f);box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.note button{background:none;border:0;font-size:14px;cursor:pointer;color:rgba(42,33,24,.55);padding:0 2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}#board{height:430px}}
+label.row{display:block;margin:0 0 12px}
+label.row span{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#4a3a28;margin-bottom:5px}
+textarea{width:100%;background:#fff;border:1px solid #e2d6c3;border-radius:10px;color:#2a2118;font:inherit;font-size:14px;padding:10px 12px;min-height:92px;resize:vertical}
+.btn{border:0;border-radius:11px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#c1803f,#a8632c);color:#fff;box-shadow:0 4px 12px rgba(168,99,44,.3)}
+.btn.ghost{background:#f6efe3;border:1px solid #e2d6c3;color:#4a3a28;box-shadow:none}
+.colors{display:flex;gap:8px;margin:0 0 12px}
+.colors button{width:30px;height:30px;border-radius:50%;border:2px solid #d8c9b3;cursor:pointer}
+.colors button[aria-pressed="true"]{border-color:#2a2118;transform:scale(1.1)}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpi{background:#f6efe3;border:1px solid #e2d6c3;border-radius:12px;padding:9px 11px}
+.kpi em{display:block;font-style:normal;font-size:11.5px;color:#7a6852;font-weight:700}
+.kpi b{font-size:18px;color:#8a5a2b;font-variant-numeric:tabular-nums}
+.note-sm{font-size:12.5px;color:#7a6852}
+footer{border-top:1px solid #e2d6c3;margin-top:20px;padding:22px 0;color:#7a6852;font-size:13px}
+footer .fw{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topbar">
+  <div class="brand"><span class="logo"></span><span>لوحة<small>Eng Amer Karim · AK125</small></span></div>
+  <nav class="main"><a href="#pin">علّق</a><a href="#wall">الحيطة</a><a href="#how">إزاي بيشتغل</a></nav>
+  <button class="snd" id="sndBtn" aria-pressed="false">الصوت: مقفول</button>
+</div></header>
+
+<section id="pin"><div class="wrap">
+  <h2>لوحة فلين على الحيطة</h2>
+  <p class="lead">اكتب ورقة، اختار لونها، وعلّقها بدبوس. اسحبها بإيدك في أي مكان — كل حاجة بتتحفظ على جهازك.</p>
+  <div id="sceneWrap"><canvas id="sceneCanvas"></canvas></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card">
+      <label class="row"><span>الورقة</span><textarea id="txt" placeholder="اكتب حاجة... تفضل معلّقة لحد ما تشيلها."></textarea></label>
+      <div class="colors" id="colors"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="add">علّقها بدبوس</button>
+        <button class="btn ghost" id="clear">شيل كل الورق</button>
+      </div>
+      <p class="note-sm" style="margin:12px 0 0" id="msg"></p>
+    </div>
+    <div class="card">
+      <div class="out">
+        <div class="kpi"><em>ورق معلّق</em><b id="oN">0</b></div>
+        <div class="kpi"><em>مساحة الحيطة المشغولة</em><b id="oP">0%</b></div>
+        <div class="kpi"><em>أقدم ورقة</em><b id="oA">—</b></div>
+      </div>
+      <p class="note-sm" style="margin:12px 0 0">الورق بيتحفظ في المتصفح (localStorage). السحب بيشتغل بالماوس واللمس.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="wall"><div class="wrap">
+  <h2>الحيطة</h2>
+  <div id="board"><div class="cork"></div></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>إزاي بيشتغل</h2>
+  <div class="card">
+    <p style="margin:0 0 8px">كل ورقة بتتخزن بإحداثياتها (نسبة من عرض وارتفاع اللوحة) ولونها ووقتها، فبترجع مكانها بالظبط لما تفتح الصفحة تاني.</p>
+    <p style="margin:0 0 8px">السحب بيحسب الفرق بين مكان المؤشر ومكان الورقة، وبيحافظ على الورقة جوه حدود اللوحة.</p>
+    <p class="note-sm" style="margin:0">مفيش سيرفر ومفيش حساب — الورق على جهازك بس.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap fw"><div>Eng Amer Karim · AK125</div><div><a href="#pin">فوق ↑</a></div></div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var errs=[]; window.addEventListener("error",function(e){errs.push(String(e.message));});
+  var KEY="lawha.notes.v1";
+  var COLORS=["#fff3a8","#ffd6e0","#cfe9ff","#d8f5d0","#ffe0b5"];
+  var el=function(id){return document.getElementById(id);};
+  var state={color:0,drag:null};
+
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; } }
+  function save(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)); }catch(e){ errs.push("save:"+e.message); } }
+
+  function buildColors(){
+    el("colors").innerHTML=COLORS.map(function(c,i){ return '<button data-c="'+i+'" style="background:'+c+'" aria-pressed="'+(i===state.color)+'" title="لون '+(i+1)+'"></button>'; }).join("");
+    var bs=el("colors").querySelectorAll("button");
+    for(var i=0;i<bs.length;i++){ bs[i].addEventListener("click",function(){
+      state.color=parseInt(this.getAttribute("data-c"),10);
+      for(var j=0;j<bs.length;j++) bs[j].setAttribute("aria-pressed",String(bs[j]===this));
+    }); }
+  }
+
+  function stats(){
+    var a=load(), b=el("board");
+    var area=b.clientWidth*b.clientHeight;
+    var used=a.length*172*132;
+    el("oN").textContent=a.length;
+    el("oP").textContent=area>0?Math.round(Math.min(100,100*used/area))+"%":"0%";
+    if(!a.length){ el("oA").textContent="—"; }
+    else { var oldest=Math.min.apply(null,a.map(function(x){return x.t;})); el("oA").textContent=Math.max(0,Math.floor((Date.now()-oldest)/86400000))+" يوم"; }
+  }
+
+  function render(){
+    var b=el("board"), a=load();
+    var olds=b.querySelectorAll(".note");
+    for(var i=0;i<olds.length;i++) olds[i].remove();
+    a.forEach(function(n){
+      var d=document.createElement("div");
+      d.className="note"; d.setAttribute("data-id",n.id);
+      d.style.left=(n.x*100)+"%"; d.style.top=(n.y*100)+"%";
+      d.style.background=n.c;
+      d.style.transform="rotate("+n.r+"deg)";
+      d.innerHTML='<div class="pin"></div><div class="body"></div><div class="foot"><span>'+new Date(n.t).toLocaleDateString("en-GB")+'</span><button title="امسح">✕</button></div>';
+      d.querySelector(".body").textContent=n.body;
+      d.querySelector("button").addEventListener("click",function(ev){ ev.stopPropagation(); remove(n.id); });
+      d.addEventListener("pointerdown",function(ev){ startDrag(ev,d,n); });
+      b.appendChild(d);
+    });
+    stats();
+  }
+
+  function startDrag(ev,d,n){
+    if(ev.target.tagName==="BUTTON") return;
+    var b=el("board"), br=b.getBoundingClientRect(), dr=d.getBoundingClientRect();
+    state.drag={id:n.id,dx:ev.clientX-dr.left,dy:ev.clientY-dr.top,el:d,bw:br.width,bh:br.height,dw:dr.width,dh:dr.height};
+    d.setPointerCapture(ev.pointerId);
+    d.addEventListener("pointermove",onMove);
+    d.addEventListener("pointerup",onUp);
+    d.addEventListener("pointercancel",onUp);
+  }
+  function onMove(ev){
+    var g=state.drag; if(!g) return;
+    var b=el("board"), br=b.getBoundingClientRect();
+    var x=ev.clientX-br.left-g.dx, y=ev.clientY-br.top-g.dy;
+    x=Math.max(0,Math.min(g.bw-g.dw,x)); y=Math.max(0,Math.min(g.bh-g.dh,y));
+    g.el.style.left=(100*x/g.bw)+"%"; g.el.style.top=(100*y/g.bh)+"%";
+  }
+  function onUp(ev){
+    var g=state.drag; if(!g) return;
+    var b=el("board"), br=b.getBoundingClientRect(), dr=g.el.getBoundingClientRect();
+    var a=load();
+    for(var i=0;i<a.length;i++) if(a[i].id===g.id){
+      a[i].x=Math.max(0,Math.min(1,(dr.left-br.left)/br.width));
+      a[i].y=Math.max(0,Math.min(1,(dr.top-br.top)/br.height));
+    }
+    save(a);
+    g.el.removeEventListener("pointermove",onMove);
+    g.el.removeEventListener("pointerup",onUp);
+    state.drag=null; stats();
+  }
+
+  function remove(id){ save(load().filter(function(n){return n.id!==id;})); render(); }
+
+  el("add").addEventListener("click",function(){
+    var t=el("txt").value.trim();
+    if(!t){ el("msg").textContent="اكتب حاجة في الورقة الأول."; return; }
+    var a=load();
+    var x=0.06+Math.random()*0.72, y=0.06+Math.random()*0.62;
+    a.push({id:"n"+Date.now()+Math.floor(Math.random()*99),body:t,c:COLORS[state.color],x:x,y:y,r:(Math.random()*6-3),t:Date.now()});
+    save(a); el("txt").value=""; el("msg").textContent="اتعلقت بدبوس."; render(); pin();
+  });
+  el("clear").addEventListener("click",function(){
+    if(!load().length){ el("msg").textContent="مفيش ورق أصلاً."; return; }
+    save([]); render(); el("msg").textContent="اتشال كل الورق.";
+  });
+
+  /* sound: pin click */
+  var actx=null, sndOn=false;
+  function pin(){
+    if(!sndOn||!actx) return;
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type="triangle"; o.frequency.value=720;
+    g.gain.value=0.0001; o.connect(g); g.connect(actx.destination);
+    var t=actx.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.10,t+0.005); g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
+    o.start(t); o.stop(t+0.18);
+  }
+  el("sndBtn").addEventListener("click",function(){
+    sndOn=!sndOn; this.setAttribute("aria-pressed",String(sndOn)); this.textContent=sndOn?"الصوت: شغّال":"الصوت: مقفول";
+    if(sndOn){ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); pin(); }
+  });
+
+  /* wall scene: string lights + shelf */
+  var sc=el("sceneCanvas"), sx=sc.getContext("2d");
+  function drawScene(ts){
+    var dpr=window.devicePixelRatio||1,w=sc.clientWidth,h=sc.clientHeight;
+    if(sc.width!==Math.round(w*dpr)||sc.height!==Math.round(h*dpr)){ sc.width=Math.round(w*dpr); sc.height=Math.round(h*dpr); }
+    sx.setTransform(dpr,0,0,dpr,0,0); sx.clearRect(0,0,w,h); sx.direction="ltr";
+    var g=sx.createLinearGradient(0,0,0,h);
+    g.addColorStop(0,"#efe6d6"); g.addColorStop(1,"#e2d4bd");
+    sx.fillStyle=g; sx.fillRect(0,0,w,h);
+    /* string lights */
+    sx.strokeStyle="#c9b79c"; sx.lineWidth=2; sx.beginPath();
+    sx.moveTo(0,h*0.16);
+    for(var x=0;x<=w;x+=w/6){ sx.quadraticCurveTo(x+w/12,h*0.30,x+w/6,h*0.16); }
+    sx.stroke();
+    for(var i=0;i<6;i++){
+      var bx=w*(i+0.5)/6, by=h*0.24, on=0.55+0.45*Math.abs(Math.sin(ts/700+i));
+      sx.fillStyle="rgba(255,214,140,"+on.toFixed(2)+")"; sx.beginPath(); sx.arc(bx,by,4.5,0,Math.PI*2); sx.fill();
+      sx.fillStyle="rgba(255,214,140,0.18)"; sx.beginPath(); sx.arc(bx,by,12,0,Math.PI*2); sx.fill();
+    }
+    /* shelf with books and a plant */
+    sx.fillStyle="#b08a5c"; sx.fillRect(w*0.06,h*0.72,w*0.22,6);
+    var cols=["#8a5a2b","#a8632c","#6b7f4a","#8a4b4b"];
+    for(var b2=0;b2<4;b2++){ sx.fillStyle=cols[b2]; sx.fillRect(w*0.075+b2*w*0.022,h*0.62+b2*2,w*0.018,h*0.10-b2*2); }
+    sx.fillStyle="#6b7f4a"; sx.beginPath(); sx.ellipse(w*0.235,h*0.60,w*0.018,h*0.035,0,0,Math.PI*2); sx.fill();
+    sx.fillStyle="#8a5a2b"; sx.fillRect(w*0.222,h*0.64,w*0.026,h*0.075);
+    /* framed picture on wall */
+    var fx=w*0.46, fy=h*0.52, fw=w*0.12, fh=h*0.30;
+    sx.fillStyle="#8a5a2b"; sx.fillRect(fx-3,fy-3,fw+6,fh+6);
+    sx.fillStyle="#f6efe3"; sx.fillRect(fx,fy,fw,fh);
+    sx.fillStyle="#cfe9ff"; sx.fillRect(fx+5,fy+5,fw-10,fh*0.55);
+    sx.fillStyle="#d8f5d0"; sx.beginPath(); sx.moveTo(fx+5,fy+fh-5); sx.lineTo(fx+fw*0.45,fy+fh*0.52); sx.lineTo(fx+fw-5,fy+fh-5); sx.closePath(); sx.fill();
+    /* wooden chair with shadow */
+    var chx=w*0.74, chy=h*0.90, cw=w*0.10;
+    sx.fillStyle="rgba(0,0,0,0.10)"; sx.beginPath(); sx.ellipse(chx+cw*0.5,chy+3,cw*0.62,5,0,0,Math.PI*2); sx.fill();
+    sx.strokeStyle="#9a7448"; sx.lineWidth=4;
+    sx.beginPath(); sx.moveTo(chx+4,chy); sx.lineTo(chx+4,chy-h*0.20); sx.stroke();
+    sx.beginPath(); sx.moveTo(chx+cw-4,chy); sx.lineTo(chx+cw-4,chy-h*0.20); sx.stroke();
+    sx.fillStyle="#b08a5c"; sx.fillRect(chx-2,chy-h*0.21,cw+4,7);
+    sx.fillStyle="#9a7448"; sx.fillRect(chx+2,chy-h*0.40,7,h*0.20);
+    sx.fillRect(chx+cw-9,chy-h*0.40,7,h*0.20);
+    sx.fillStyle="#b08a5c"; sx.fillRect(chx+2,chy-h*0.34,cw-4,6);
+    sx.fillRect(chx+2,chy-h*0.28,cw-4,6);
+    /* AK125 chip */
+    sx.fillStyle="rgba(42,33,24,0.72)"; sx.fillRect(w*0.03,h*0.05,w*0.27,h*0.13);
+    sx.fillStyle="#f6e3c8"; sx.font="700 "+Math.round(h*0.065)+"px Tahoma, Arial"; sx.textAlign="center"; sx.textBaseline="middle";
+    sx.fillText("Eng Amer Karim · AK125", w*0.165, h*0.115);
+  }
+  function loop(ts){ drawScene(ts); requestAnimationFrame(loop); }
+
+  buildColors(); render(); requestAnimationFrame(loop);
+  window.addEventListener("resize",function(){ render(); drawScene(performance.now()); });
+
+  window.__lawha={notes:load,errors:errs,
+    add:function(body,color){ var a=load(); a.push({id:"n"+Date.now()+Math.floor(Math.random()*999),body:body,c:color||COLORS[0],x:0.1,y:0.1,r:0,t:Date.now()}); save(a); render(); return a.length; },
+    move:function(id,x,y){ var a=load(); for(var i=0;i<a.length;i++) if(a[i].id===id){ a[i].x=x; a[i].y=y; } save(a); render(); },
+    remove:remove, clearAll:function(){ save([]); render(); }};
+})();
+</script>
+</body>
+</html>
