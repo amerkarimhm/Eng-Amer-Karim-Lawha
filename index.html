@@ -3,274 +3,447 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة — دبابيس وكلام متعلق على الحيطة | Eng Amer Karim · AK125</title>
-<meta name="description" content="لوحة فلين حقيقية: علّق ورقات، حرّكها بإيدك، غيّر لونها، وامسحها — كل حاجة بتتحفظ على جهازك.">
+<title>لوحة · حاسبة أحمال وتصميم لوحة الكهرباء — Eng Amer Karim · AK125</title>
+<meta name="description" content="حاسبة تصميم لوحة الكهرباء: الحمل الكلي وأقصى طلب، تيار كل دائرة، القاطع المناسب، مقاس الكابل، وهبوط الجهد، مع تحذير التحميل الزائد. Eng Amer Karim · AK125">
+<meta name="author" content="Eng Amer Karim · AK125">
+<meta property="og:title" content="لوحة · حاسبة أحمال وتصميم لوحة الكهرباء — Eng Amer Karim · AK125">
+<meta property="og:description" content="احسب أقصى طلب وقواطع ومقاسات كابلات كل دائرة في شقتك قبل ما تمد سلك واحد.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Lawha/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer-karim.vercel.app/"]}
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","jobTitle":"Engineer","sameAs":["https://github.com/amerkarimhm","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
 </script>
 <style>
+:root{
+  --bg:#0b1014;--bg2:#101820;--card:#141e26;--card2:#18242d;--line:#243440;
+  --txt:#e8f0f4;--mut:#8fa4b3;--grn:#3fcf8e;--grn2:#7ef0bd;--amb:#f0b429;--red:#ef5b5b;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.4);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f1e7;color:#2a2118;line-height:1.7}
-a{color:#8a5a2b}
-header.top{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.95);border-bottom:1px solid #e2d6c3;backdrop-filter:blur(6px)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
-.logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#e0a96d,#a8632c);box-shadow:0 2px 8px rgba(168,99,44,.35)}
-.brand small{display:block;font-weight:600;font-size:11.5px;color:#7a6852;letter-spacing:.3px}
-nav.main{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
-nav.main a{text-decoration:none;color:#4a3a28;font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid #e2d6c3;background:#fffdf8}
-nav.main a:hover{background:#f2e8d8}
-button.snd{border:1px solid #e2d6c3;background:#fffdf8;border-radius:9px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#4a3a28}
-button.snd[aria-pressed="true"]{background:#a8632c;color:#fff;border-color:#a8632c}
-section{padding:34px 0}
-h2{font-size:24px;margin:0 0 6px}
-p.lead{color:#7a6852;margin:0 0 18px;font-size:15px}
-.card{background:#fffdf8;border:1px solid #e2d6c3;border-radius:16px;box-shadow:0 8px 24px rgba(42,33,24,.08);padding:18px}
-#sceneWrap{border-radius:18px;overflow:hidden;border:1px solid #e2d6c3}
-#sceneCanvas{display:block;width:100%;height:230px}
-#board{position:relative;margin-top:14px;border-radius:14px;overflow:hidden;border:12px solid #a87f4e;box-shadow:inset 0 0 60px rgba(0,0,0,.18),0 10px 30px rgba(42,33,24,.18);background:#c9a878;height:520px;touch-action:none}
-#board .cork{position:absolute;inset:0;background-image:radial-gradient(rgba(120,86,44,.22) 1px,transparent 1px),radial-gradient(rgba(255,240,210,.20) 1px,transparent 1px);background-size:9px 9px,13px 13px;background-position:0 0,5px 5px}
-.note{position:absolute;width:172px;min-height:132px;padding:14px 12px 10px;border-radius:3px;box-shadow:0 6px 14px rgba(42,33,24,.25);cursor:grab;user-select:none;display:flex;flex-direction:column;justify-content:space-between}
-.note:active{cursor:grabbing}
-.note .body{font-size:13.5px;white-space:pre-wrap;overflow:hidden;line-height:1.5;max-height:80px}
-.note .foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:rgba(42,33,24,.55);margin-top:8px}
-.note .pin{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8b8b,#a51f1f);box-shadow:0 2px 4px rgba(0,0,0,.35)}
-.note button{background:none;border:0;font-size:14px;cursor:pointer;color:rgba(42,33,24,.55);padding:0 2px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}#board{height:430px}}
-label.row{display:block;margin:0 0 12px}
-label.row span{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#4a3a28;margin-bottom:5px}
-textarea{width:100%;background:#fff;border:1px solid #e2d6c3;border-radius:10px;color:#2a2118;font:inherit;font-size:14px;padding:10px 12px;min-height:92px;resize:vertical}
-.btn{border:0;border-radius:11px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#c1803f,#a8632c);color:#fff;box-shadow:0 4px 12px rgba(168,99,44,.3)}
-.btn.ghost{background:#f6efe3;border:1px solid #e2d6c3;color:#4a3a28;box-shadow:none}
-.colors{display:flex;gap:8px;margin:0 0 12px}
-.colors button{width:30px;height:30px;border-radius:50%;border:2px solid #d8c9b3;cursor:pointer}
-.colors button[aria-pressed="true"]{border-color:#2a2118;transform:scale(1.1)}
-.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.kpi{background:#f6efe3;border:1px solid #e2d6c3;border-radius:12px;padding:9px 11px}
-.kpi em{display:block;font-style:normal;font-size:11.5px;color:#7a6852;font-weight:700}
-.kpi b{font-size:18px;color:#8a5a2b;font-variant-numeric:tabular-nums}
-.note-sm{font-size:12.5px;color:#7a6852}
-footer{border-top:1px solid #e2d6c3;margin-top:20px;padding:22px 0;color:#7a6852;font-size:13px}
-footer .fw{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 75% -8%,#152430 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--grn2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(11,16,20,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--grn);color:var(--grn2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--grn2);border-color:var(--grn)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--grn2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+/* ===== scene ===== */
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#16242e,#0e171d 70%);overflow:hidden;box-shadow:var(--sh)}
+.rig{position:absolute;left:50%;top:0;width:340px;height:330px;transform:translateX(-50%)}
+.rig>*{position:absolute}
+.board{left:44px;top:26px;width:252px;height:214px;border-radius:10px;background:linear-gradient(180deg,#33454f,#23323b);
+  border:2px solid #465d6a;box-shadow:inset 0 0 0 6px #1b2830,0 8px 20px rgba(0,0,0,.45)}
+.board::after{content:"";position:absolute;left:10px;right:10px;top:44px;height:2px;background:#4a6270;opacity:.5}
+.main-b{left:20px;top:12px;width:70px;height:34px;border-radius:4px;background:linear-gradient(180deg,#2b3a44,#1d2a33);border:1px solid #56707f}
+.main-b .lev{position:absolute;left:8px;top:7px;width:22px;height:18px;border-radius:3px;background:var(--grn);box-shadow:0 0 10px rgba(63,207,142,.6)}
+.main-b .lab{position:absolute;right:6px;top:6px;font-size:.5rem;color:#a9c1cf}
+.mlabel{right:16px;top:18px;font-size:.58rem;color:#9fb6c4;letter-spacing:.4px}
+.rail{left:16px;right:16px;top:56px;height:120px;display:flex;gap:6px;align-items:flex-start;padding:10px 4px 0}
+.rail::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#5a7484;border-radius:2px}
+.rail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#5a7484;border-radius:2px}
+.brk{width:26px;height:56px;border-radius:3px;background:linear-gradient(180deg,#3a4e59,#26343d);border:1px solid #5b7686;cursor:pointer;
+  transition:transform .12s,box-shadow .2s}
+.brk .tog{position:absolute;left:4px;right:4px;top:6px;height:20px;border-radius:2px;background:var(--grn);box-shadow:0 0 8px rgba(63,207,142,.45)}
+.brk.off .tog{background:#5b6d78;box-shadow:none;transform:translateY(16px)}
+.brk .n{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:.42rem;color:#cfe0ea}
+.brk:hover{transform:translateY(-2px)}
+.bus{left:44px;right:44px;top:184px;height:8px;border-radius:3px;background:linear-gradient(90deg,#5a7484,#8aa7b6,#5a7484)}
+.amp{left:44px;right:44px;bottom:16px;height:26px;border-radius:6px;background:#0f1a20;border:1px solid #2c3f4a;overflow:hidden}
+.amp i{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#2c8f66,#3fcf8e);transition:width .4s}
+.amp i.hot{background:linear-gradient(90deg,#a83232,#ef5b5b)}
+.amp span{position:absolute;inset:0;display:grid;place-items:center;font-size:.62rem;color:#d8e8f0;font-weight:700;direction:ltr}
+.cap{position:absolute;top:12px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.led{left:250px;top:30px;width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 10px var(--grn);animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+/* ===== calc ===== */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--grn);color:var(--grn2)}
+.presets button.on{background:rgba(63,207,142,.15);border-color:var(--grn);color:var(--grn2)}
+.ctable{width:100%;border-collapse:collapse;font-size:.9rem}
+.ctable th,.ctable td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right}
+.ctable th{color:var(--mut);font-size:.8rem;font-weight:600}
+.ctable input{width:74px;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:5px 7px;font:inherit;font-size:.88rem;text-align:center;direction:ltr}
+.ctable select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:5px 6px;font:inherit;font-size:.82rem}
+.ctable .cname{font-weight:600;white-space:nowrap}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--grn2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--grn);background:rgba(63,207,142,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,91,91,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.ok{color:var(--grn2)}.bad{color:#ff9b9b}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(63,207,142,.14);
+  border:1px solid var(--grn);color:var(--grn2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .rig{width:300px;height:310px;transform:translateX(-50%) scale(.9);transform-origin:top center}
+  .cap{display:none}
+  .nav ul{display:none}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+  .ctable input{width:62px}
+}
+@media(max-width:520px){
+  .ctable th:nth-child(4),.ctable td:nth-child(4){display:none}
+  .res{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap topbar">
-  <div class="brand"><span class="logo"></span><span>لوحة<small>Eng Amer Karim · AK125</small></span></div>
-  <nav class="main"><a href="#pin">علّق</a><a href="#wall">الحيطة</a><a href="#how">إزاي بيشتغل</a></nav>
-  <button class="snd" id="sndBtn" aria-pressed="false">الصوت: مقفول</button>
-</div></header>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="badge">AK125</span> Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="#table">جدول القواطع</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
 
-<section id="pin"><div class="wrap">
-  <h2>لوحة فلين على الحيطة</h2>
-  <p class="lead">اكتب ورقة، اختار لونها، وعلّقها بدبوس. اسحبها بإيدك في أي مكان — كل حاجة بتتحفظ على جهازك.</p>
-  <div id="sceneWrap"><canvas id="sceneCanvas"></canvas></div>
-  <div class="grid" style="margin-top:16px">
-    <div class="card">
-      <label class="row"><span>الورقة</span><textarea id="txt" placeholder="اكتب حاجة... تفضل معلّقة لحد ما تشيلها."></textarea></label>
-      <div class="colors" id="colors"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="add">علّقها بدبوس</button>
-        <button class="btn ghost" id="clear">شيل كل الورق</button>
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">كهرباء · تصميم لوحة</div>
+        <h1>لوحة — حاسبة أحمال وتصميم لوحة الكهرباء</h1>
+        <p class="lead">حدّد دوائر شقتك وقدرة كل واحدة، والحاسبة تطلعلك أقصى طلب بعد معامل الطلب، وتيار كل دائرة، والقاطع ومقاس الكابل المناسبين، وهبوط الجهد — وتقولك لو الحمل زايد على القاطع الرئيسي. دوس على أي قاطع في اللوحة عشان تفصل الدائرة وتشوف تأثيرها فورًا.</p>
+        <div class="chips">
+          <span class="chip">أقصى طلب</span>
+          <span class="chip">تيار كل دائرة</span>
+          <span class="chip">قاطع وكابل</span>
+          <span class="chip">هبوط الجهد</span>
+        </div>
       </div>
-      <p class="note-sm" style="margin:12px 0 0" id="msg"></p>
+
+      <div class="scene" id="scene" aria-label="لوحة توزيع كهرباء عليها قاطع رئيسي وست قواطع فرعية ومؤشر حمل">
+        <div class="rig" id="rig">
+          <div class="board">
+            <div class="main-b" id="mainB"><span class="lev" id="mainLev"></span><span class="lab">MAIN</span></div>
+            <div class="mlabel" id="mainLabel">٤٠A</div>
+            <div class="rail" id="rail">
+              <div class="brk" data-i="0"><span class="tog"></span><span class="n">٠</span></div>
+              <div class="brk" data-i="1"><span class="tog"></span><span class="n">٠</span></div>
+              <div class="brk" data-i="2"><span class="tog"></span><span class="n">٠</span></div>
+              <div class="brk" data-i="3"><span class="tog"></span><span class="n">٠</span></div>
+              <div class="brk" data-i="4"><span class="tog"></span><span class="n">٠</span></div>
+              <div class="brk" data-i="5"><span class="tog"></span><span class="n">٠</span></div>
+            </div>
+            <div class="bus"></div>
+            <div class="amp"><i id="ampFill"></i><span id="ampTxt">0 / 40 A</span></div>
+            <div class="led"></div>
+          </div>
+          <div class="cap"><b>لوحة التوزيع</b>قاطع رئيسي + دوائر فرعية</div>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <div class="out">
-        <div class="kpi"><em>ورق معلّق</em><b id="oN">0</b></div>
-        <div class="kpi"><em>مساحة الحيطة المشغولة</em><b id="oP">0%</b></div>
-        <div class="kpi"><em>أقدم ورقة</em><b id="oA">—</b></div>
-      </div>
-      <p class="note-sm" style="margin:12px 0 0">الورق بيتحفظ في المتصفح (localStorage). السحب بيشتغل بالماوس واللمس.</p>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>دوائر الشقة</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="flat">شقة عادية</button>
+      <button type="button" data-p="ac">شقة بتكييفين</button>
+      <button type="button" data-p="small">شقة صغيرة</button>
+      <button type="button" data-p="villa">فيلا</button>
+    </div>
+
+    <table class="ctable">
+      <thead>
+        <tr><th>الدائرة</th><th>القدرة (واط)</th><th>معامل الطلب</th><th>الطول (م)</th><th>معامل القدرة</th></tr>
+      </thead>
+      <tbody id="circRows">
+        <tr><td class="cname">إنارة</td><td><input id="w0" type="number" min="0" max="20000" step="50" value="300"></td>
+          <td><select id="d0"><option value="0.5">٠٫٥</option><option value="0.6">٠٫٦</option><option value="0.7">٠٫٧</option><option value="0.8">٠٫٨</option><option value="0.9">٠٫٩</option><option value="1" selected>١٫٠</option></select></td>
+          <td><input id="l0" type="number" min="3" max="80" step="1" value="25"></td>
+          <td><select id="p0"><option value="0.9">٠٫٩٠</option><option value="0.95">٠٫٩٥</option><option value="1" selected>١٫٠٠</option></select></td></tr>
+        <tr><td class="cname">برايز عامة</td><td><input id="w1" type="number" min="0" max="20000" step="50" value="1200"></td>
+          <td><select id="d1"><option value="0.5">٠٫٥</option><option value="0.6" selected>٠٫٦</option><option value="0.7">٠٫٧</option><option value="0.8">٠٫٨</option><option value="0.9">٠٫٩</option><option value="1">١٫٠</option></select></td>
+          <td><input id="l1" type="number" min="3" max="80" step="1" value="20"></td>
+          <td><select id="p1"><option value="0.9">٠٫٩٠</option><option value="0.95" selected>٠٫٩٥</option><option value="1">١٫٠٠</option></select></td></tr>
+        <tr><td class="cname">مطبخ</td><td><input id="w2" type="number" min="0" max="20000" step="50" value="2000"></td>
+          <td><select id="d2"><option value="0.5">٠٫٥</option><option value="0.6">٠٫٦</option><option value="0.7">٠٫٧</option><option value="0.8" selected>٠٫٨</option><option value="0.9">٠٫٩</option><option value="1">١٫٠</option></select></td>
+          <td><input id="l2" type="number" min="3" max="80" step="1" value="18"></td>
+          <td><select id="p2"><option value="0.9">٠٫٩٠</option><option value="0.95" selected>٠٫٩٥</option><option value="1">١٫٠٠</option></select></td></tr>
+        <tr><td class="cname">تكييف</td><td><input id="w3" type="number" min="0" max="20000" step="50" value="1800"></td>
+          <td><select id="d3"><option value="0.5">٠٫٥</option><option value="0.6">٠٫٦</option><option value="0.7">٠٫٧</option><option value="0.8">٠٫٨</option><option value="0.9" selected>٠٫٩</option><option value="1">١٫٠</option></select></td>
+          <td><input id="l3" type="number" min="3" max="80" step="1" value="22"></td>
+          <td><select id="p3"><option value="0.9" selected>٠٫٩٠</option><option value="0.95">٠٫٩٥</option><option value="1">١٫٠٠</option></select></td></tr>
+        <tr><td class="cname">سخان مياه</td><td><input id="w4" type="number" min="0" max="20000" step="50" value="2000"></td>
+          <td><select id="d4"><option value="0.5">٠٫٥</option><option value="0.6">٠٫٦</option><option value="0.7">٠٫٧</option><option value="0.8">٠٫٨</option><option value="0.9">٠٫٩</option><option value="1" selected>١٫٠</option></select></td>
+          <td><input id="l4" type="number" min="3" max="80" step="1" value="15"></td>
+          <td><select id="p4"><option value="0.9">٠٫٩٠</option><option value="0.95">٠٫٩٥</option><option value="1" selected>١٫٠٠</option></select></td></tr>
+        <tr><td class="cname">غسالة</td><td><input id="w5" type="number" min="0" max="20000" step="50" value="800"></td>
+          <td><select id="d5"><option value="0.5">٠٫٥</option><option value="0.6">٠٫٦</option><option value="0.7" selected>٠٫٧</option><option value="0.8">٠٫٨</option><option value="0.9">٠٫٩</option><option value="1">١٫٠</option></select></td>
+          <td><input id="l5" type="number" min="3" max="80" step="1" value="16"></td>
+          <td><select id="p5"><option value="0.9" selected>٠٫٩٠</option><option value="0.95">٠٫٩٥</option><option value="1">١٫٠٠</option></select></td></tr>
+      </tbody>
+    </table>
+
+    <div class="res" id="res">
+      <div class="kpi"><div class="k">الحمل المركّب</div><div class="v" id="oConn">—<span class="u"> ك.و</span></div></div>
+      <div class="kpi hero-k"><div class="k">أقصى طلب</div><div class="v" id="oDem">—<span class="u"> ك.و</span></div></div>
+      <div class="kpi"><div class="k">تيار أقصى طلب</div><div class="v" id="oI">—<span class="u"> أمبير</span></div></div>
+      <div class="kpi"><div class="k">القاطع الرئيسي</div><div class="v" id="oMain">—<span class="u"> أمبير</span></div></div>
+    </div>
+    <div class="note" id="note">الحساب على جهد ٢٣٠ فولت أحادي الطور وكابلات نحاس معزولة PVC داخل مواسير، جو ٣٠°م.</div>
+  </section>
+
+  <section class="blk" id="table">
+    <h2>تفصيل الدوائر</h2>
+    <p class="muted">لكل دائرة: التيار المحسوب، القاطع المختار (أقرب مقاس قياسي أعلى من التيار)، الكابل اللي يتحمل القاطع، وهبوط الجهد على الطول المكتوب.</p>
+    <div class="panel" style="padding:6px 14px 12px">
+      <table class="dt">
+        <thead><tr><th>الدائرة</th><th>التيار</th><th>القاطع</th><th>الكابل</th><th>هبوط الجهد</th><th>الحالة</th></tr></thead>
+        <tbody id="detailRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>طريقة الحساب</h2>
+    <ol class="steps">
+      <li>الحمل المركّب = مجموع قدرة كل الدوائر كما هي، من غير أي تخفيض. ده الرقم اللي بيحدد حجم اللوحة والسعات.</li>
+      <li>أقصى طلب = مجموع (قدرة كل دائرة × معامل الطلب). معامل الطلب معناه إن مش كل الأجهزة شغالة بأقصى قدرتها في نفس اللحظة.</li>
+      <li>تيار الدائرة = القدرة ÷ (٢٣٠ × معامل القدرة). تيار أقصى طلب للوحة = أقصى طلب ÷ (٢٣٠ × ٠٫٩٥).</li>
+      <li>القاطع = أقرب مقاس قياسي أعلى من ١٫٢٥ × تيار الدائرة، بحد أدنى ٦ أمبير للإنارة.</li>
+      <li>الكابل = أصغر مقطع يتحمل تيار القاطع (سعة الحمل Iz) داخل مواسير، عشان الكابل يحمي القاطع مش العكس.</li>
+      <li>هبوط الجهد = (ملي فولت لكل أمبير لكل متر × التيار × الطول) ÷ ١٠٠٠، والنسبة من ٢٣٠ فولت. الحد المقبول ٥٪ للدوائر الفرعية و٣٪ للدائرة الرئيسية.</li>
+    </ol>
+    <div class="note">الأرقام دي تصميم مبدئي. التنفيذ الفعلي محتاج مراجعة مهندس كهرباء وتطبيق كود التوصيلات المصرية، ومراعاة طول الكابل الحقيقي بما فيه الصواعد والمنحنيات.</div>
+  </section>
+
+  <section class="blk" id="table2">
+    <h2>جدول القواطع والمقاطع</h2>
+    <p class="muted">القيم المرجعية المستخدمة في الحساب: كابل نحاس معزول PVC داخل ماسورة، جو ٣٠°م.</p>
+    <div class="panel" style="padding:6px 14px 12px">
+      <table class="dt">
+        <thead><tr><th>المقطع (مم²)</th><th>سعة الحمل Iz (أمبير)</th><th>هبوط الجهد (ملي فولت/أمبير/متر)</th><th>أقصى قاطع مناسب</th></tr></thead>
+        <tbody>
+          <tr><td>١٫٥</td><td>١٥٫٥</td><td>٢٩</td><td>١٦ أمبير</td></tr>
+          <tr><td>٢٫٥</td><td>٢١</td><td>١٨</td><td>٢٠ أمبير</td></tr>
+          <tr><td>٤</td><td>٢٨</td><td>١١</td><td>٢٥ أمبير</td></tr>
+          <tr><td>٦</td><td>٣٦</td><td>٧٫٣</td><td>٣٢ أمبير</td></tr>
+          <tr><td>١٠</td><td>٥٠</td><td>٤٫٤</td><td>٤٠ أمبير</td></tr>
+          <tr><td>١٦</td><td>٦٨</td><td>٢٫٨</td><td>٦٣ أمبير</td></tr>
+          <tr><td>٢٥</td><td>٨٩</td><td>١٫٧٥</td><td>٨٠ أمبير</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>ليه الكابل بيختار على القاطع مش على التيار؟</summary><p>عشان لو حصل تحميل زايد، القاطع يفصل قبل ما الكابل يسخن. لو الكابل أضعف من القاطع، السلك هيسخن وينصهر قبل ما القاطع يشتغل.</p></details>
+    <details><summary>معامل الطلب ده رقم منين؟</summary><p>من طبيعة الاستخدام: الإنارة كلها شغالة تقريبًا (١٫٠)، البرايز مش كلها محمّلة (٠٫٦–٠٫٧)، التكييف بيسحب أقل من أقصى قدرة معظم الوقت (٠٫٩)، السخان بيشتغل فترات (١٫٠ وقت التشغيل). الأرقام دي تقديرية وبتتغير حسب البيت.</p></details>
+    <details><summary>إمتى أحتاج نظام ثلاثي الأطوار؟</summary><p>لما تيار أقصى طلب يقرب من ٦٣ أمبير أو أكتر، أو لو عندك أحمال كبيرة زي تكييفات متعددة وسخانات كهربائية مع بعض. التوزيع على ٣ أطوار بيقلل التيار في كل خط ويوفر كابل وقاطع أصغر.</p></details>
+    <details><summary>هبوط الجهد عندي عالي، أعمل إيه؟</summary><p>كبّر مقطع الكابل خطوة، أو قصّر المسار، أو قسّم الدائرة على أكتر من قاطع. زيادة القاطع مش حل، لأنها بتزود خطر السخونة.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div><b>Eng Amer Karim · AK125</b><br><span class="muted">حاسبة أحمال وتصميم لوحة الكهرباء — تصميم مبدئي بأرقام مرجعية.</span></div>
+    <div class="muted">
+      <a href="https://github.com/amerkarimhm" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة الذاتية</a> ·
+      <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://www.instagram.com/amer_karim181" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
-</div></section>
-
-<section id="wall"><div class="wrap">
-  <h2>الحيطة</h2>
-  <div id="board"><div class="cork"></div></div>
-</div></section>
-
-<section id="how"><div class="wrap">
-  <h2>إزاي بيشتغل</h2>
-  <div class="card">
-    <p style="margin:0 0 8px">كل ورقة بتتخزن بإحداثياتها (نسبة من عرض وارتفاع اللوحة) ولونها ووقتها، فبترجع مكانها بالظبط لما تفتح الصفحة تاني.</p>
-    <p style="margin:0 0 8px">السحب بيحسب الفرق بين مكان المؤشر ومكان الورقة، وبيحافظ على الورقة جوه حدود اللوحة.</p>
-    <p class="note-sm" style="margin:0">مفيش سيرفر ومفيش حساب — الورق على جهازك بس.</p>
-  </div>
-</div></section>
-
-<footer><div class="wrap fw"><div>Eng Amer Karim · AK125</div><div><a href="#pin">فوق ↑</a></div></div></footer>
+</footer>
 
 <script>
 (function(){
-  "use strict";
-  var errs=[]; window.addEventListener("error",function(e){errs.push(String(e.message));});
-  var KEY="lawha.notes.v1";
-  var COLORS=["#fff3a8","#ffd6e0","#cfe9ff","#d8f5d0","#ffe0b5"];
-  var el=function(id){return document.getElementById(id);};
-  var state={color:0,drag:null};
-
-  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; } }
-  function save(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)); }catch(e){ errs.push("save:"+e.message); } }
-
-  function buildColors(){
-    el("colors").innerHTML=COLORS.map(function(c,i){ return '<button data-c="'+i+'" style="background:'+c+'" aria-pressed="'+(i===state.color)+'" title="لون '+(i+1)+'"></button>'; }).join("");
-    var bs=el("colors").querySelectorAll("button");
-    for(var i=0;i<bs.length;i++){ bs[i].addEventListener("click",function(){
-      state.color=parseInt(this.getAttribute("data-c"),10);
-      for(var j=0;j<bs.length;j++) bs[j].setAttribute("aria-pressed",String(bs[j]===this));
-    }); }
+  var CABLES=[[1.5,15.5,29],[2.5,21,18],[4,28,11],[6,36,7.3],[10,50,4.4],[16,68,2.8],[25,89,1.75]];
+  var BRK=[6,10,16,20,25,32,40,50,63,80,100];
+  var NAMES=["إنارة","برايز عامة","مطبخ","تكييف","سخان مياه","غسالة"];
+  var $=function(id){return document.getElementById(id);};
+  function ar(x,dec){
+    dec=dec==null?0:dec;
+    var s=Math.abs(x).toFixed(dec),p=s.split(".");
+    var ip=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"٬");
+    var out=p[1]?ip+"٫"+p[1]:ip;
+    return (x<0?"-":"")+out.replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];});
   }
+  function nextBrk(a){for(var i=0;i<BRK.length;i++){if(BRK[i]>=a)return BRK[i];}return BRK[BRK.length-1];}
+  function cableFor(amp){for(var i=0;i<CABLES.length;i++){if(CABLES[i][1]>=amp)return CABLES[i];}return CABLES[CABLES.length-1];}
+  var off=[false,false,false,false,false,false];
 
-  function stats(){
-    var a=load(), b=el("board");
-    var area=b.clientWidth*b.clientHeight;
-    var used=a.length*172*132;
-    el("oN").textContent=a.length;
-    el("oP").textContent=area>0?Math.round(Math.min(100,100*used/area))+"%":"0%";
-    if(!a.length){ el("oA").textContent="—"; }
-    else { var oldest=Math.min.apply(null,a.map(function(x){return x.t;})); el("oA").textContent=Math.max(0,Math.floor((Date.now()-oldest)/86400000))+" يوم"; }
-  }
-
-  function render(){
-    var b=el("board"), a=load();
-    var olds=b.querySelectorAll(".note");
-    for(var i=0;i<olds.length;i++) olds[i].remove();
-    a.forEach(function(n){
-      var d=document.createElement("div");
-      d.className="note"; d.setAttribute("data-id",n.id);
-      d.style.left=(n.x*100)+"%"; d.style.top=(n.y*100)+"%";
-      d.style.background=n.c;
-      d.style.transform="rotate("+n.r+"deg)";
-      d.innerHTML='<div class="pin"></div><div class="body"></div><div class="foot"><span>'+new Date(n.t).toLocaleDateString("en-GB")+'</span><button title="امسح">✕</button></div>';
-      d.querySelector(".body").textContent=n.body;
-      d.querySelector("button").addEventListener("click",function(ev){ ev.stopPropagation(); remove(n.id); });
-      d.addEventListener("pointerdown",function(ev){ startDrag(ev,d,n); });
-      b.appendChild(d);
-    });
-    stats();
-  }
-
-  function startDrag(ev,d,n){
-    if(ev.target.tagName==="BUTTON") return;
-    var b=el("board"), br=b.getBoundingClientRect(), dr=d.getBoundingClientRect();
-    state.drag={id:n.id,dx:ev.clientX-dr.left,dy:ev.clientY-dr.top,el:d,bw:br.width,bh:br.height,dw:dr.width,dh:dr.height};
-    d.setPointerCapture(ev.pointerId);
-    d.addEventListener("pointermove",onMove);
-    d.addEventListener("pointerup",onUp);
-    d.addEventListener("pointercancel",onUp);
-  }
-  function onMove(ev){
-    var g=state.drag; if(!g) return;
-    var b=el("board"), br=b.getBoundingClientRect();
-    var x=ev.clientX-br.left-g.dx, y=ev.clientY-br.top-g.dy;
-    x=Math.max(0,Math.min(g.bw-g.dw,x)); y=Math.max(0,Math.min(g.bh-g.dh,y));
-    g.el.style.left=(100*x/g.bw)+"%"; g.el.style.top=(100*y/g.bh)+"%";
-  }
-  function onUp(ev){
-    var g=state.drag; if(!g) return;
-    var b=el("board"), br=b.getBoundingClientRect(), dr=g.el.getBoundingClientRect();
-    var a=load();
-    for(var i=0;i<a.length;i++) if(a[i].id===g.id){
-      a[i].x=Math.max(0,Math.min(1,(dr.left-br.left)/br.width));
-      a[i].y=Math.max(0,Math.min(1,(dr.top-br.top)/br.height));
-    }
-    save(a);
-    g.el.removeEventListener("pointermove",onMove);
-    g.el.removeEventListener("pointerup",onUp);
-    state.drag=null; stats();
-  }
-
-  function remove(id){ save(load().filter(function(n){return n.id!==id;})); render(); }
-
-  el("add").addEventListener("click",function(){
-    var t=el("txt").value.trim();
-    if(!t){ el("msg").textContent="اكتب حاجة في الورقة الأول."; return; }
-    var a=load();
-    var x=0.06+Math.random()*0.72, y=0.06+Math.random()*0.62;
-    a.push({id:"n"+Date.now()+Math.floor(Math.random()*99),body:t,c:COLORS[state.color],x:x,y:y,r:(Math.random()*6-3),t:Date.now()});
-    save(a); el("txt").value=""; el("msg").textContent="اتعلقت بدبوس."; render(); pin();
-  });
-  el("clear").addEventListener("click",function(){
-    if(!load().length){ el("msg").textContent="مفيش ورق أصلاً."; return; }
-    save([]); render(); el("msg").textContent="اتشال كل الورق.";
-  });
-
-  /* sound: pin click */
-  var actx=null, sndOn=false;
-  function pin(){
-    if(!sndOn||!actx) return;
-    var o=actx.createOscillator(), g=actx.createGain();
-    o.type="triangle"; o.frequency.value=720;
-    g.gain.value=0.0001; o.connect(g); g.connect(actx.destination);
-    var t=actx.currentTime;
-    g.gain.exponentialRampToValueAtTime(0.10,t+0.005); g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
-    o.start(t); o.stop(t+0.18);
-  }
-  el("sndBtn").addEventListener("click",function(){
-    sndOn=!sndOn; this.setAttribute("aria-pressed",String(sndOn)); this.textContent=sndOn?"الصوت: شغّال":"الصوت: مقفول";
-    if(sndOn){ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); pin(); }
-  });
-
-  /* wall scene: string lights + shelf */
-  var sc=el("sceneCanvas"), sx=sc.getContext("2d");
-  function drawScene(ts){
-    var dpr=window.devicePixelRatio||1,w=sc.clientWidth,h=sc.clientHeight;
-    if(sc.width!==Math.round(w*dpr)||sc.height!==Math.round(h*dpr)){ sc.width=Math.round(w*dpr); sc.height=Math.round(h*dpr); }
-    sx.setTransform(dpr,0,0,dpr,0,0); sx.clearRect(0,0,w,h); sx.direction="ltr";
-    var g=sx.createLinearGradient(0,0,0,h);
-    g.addColorStop(0,"#efe6d6"); g.addColorStop(1,"#e2d4bd");
-    sx.fillStyle=g; sx.fillRect(0,0,w,h);
-    /* string lights */
-    sx.strokeStyle="#c9b79c"; sx.lineWidth=2; sx.beginPath();
-    sx.moveTo(0,h*0.16);
-    for(var x=0;x<=w;x+=w/6){ sx.quadraticCurveTo(x+w/12,h*0.30,x+w/6,h*0.16); }
-    sx.stroke();
+  function read(){
+    var list=[];
     for(var i=0;i<6;i++){
-      var bx=w*(i+0.5)/6, by=h*0.24, on=0.55+0.45*Math.abs(Math.sin(ts/700+i));
-      sx.fillStyle="rgba(255,214,140,"+on.toFixed(2)+")"; sx.beginPath(); sx.arc(bx,by,4.5,0,Math.PI*2); sx.fill();
-      sx.fillStyle="rgba(255,214,140,0.18)"; sx.beginPath(); sx.arc(bx,by,12,0,Math.PI*2); sx.fill();
+      list.push({name:NAMES[i],w:+$("w"+i).value||0,df:+$("d"+i).value,len:+$("l"+i).value||1,pf:+$("p"+i).value,off:off[i]});
     }
-    /* shelf with books and a plant */
-    sx.fillStyle="#b08a5c"; sx.fillRect(w*0.06,h*0.72,w*0.22,6);
-    var cols=["#8a5a2b","#a8632c","#6b7f4a","#8a4b4b"];
-    for(var b2=0;b2<4;b2++){ sx.fillStyle=cols[b2]; sx.fillRect(w*0.075+b2*w*0.022,h*0.62+b2*2,w*0.018,h*0.10-b2*2); }
-    sx.fillStyle="#6b7f4a"; sx.beginPath(); sx.ellipse(w*0.235,h*0.60,w*0.018,h*0.035,0,0,Math.PI*2); sx.fill();
-    sx.fillStyle="#8a5a2b"; sx.fillRect(w*0.222,h*0.64,w*0.026,h*0.075);
-    /* framed picture on wall */
-    var fx=w*0.46, fy=h*0.52, fw=w*0.12, fh=h*0.30;
-    sx.fillStyle="#8a5a2b"; sx.fillRect(fx-3,fy-3,fw+6,fh+6);
-    sx.fillStyle="#f6efe3"; sx.fillRect(fx,fy,fw,fh);
-    sx.fillStyle="#cfe9ff"; sx.fillRect(fx+5,fy+5,fw-10,fh*0.55);
-    sx.fillStyle="#d8f5d0"; sx.beginPath(); sx.moveTo(fx+5,fy+fh-5); sx.lineTo(fx+fw*0.45,fy+fh*0.52); sx.lineTo(fx+fw-5,fy+fh-5); sx.closePath(); sx.fill();
-    /* wooden chair with shadow */
-    var chx=w*0.74, chy=h*0.90, cw=w*0.10;
-    sx.fillStyle="rgba(0,0,0,0.10)"; sx.beginPath(); sx.ellipse(chx+cw*0.5,chy+3,cw*0.62,5,0,0,Math.PI*2); sx.fill();
-    sx.strokeStyle="#9a7448"; sx.lineWidth=4;
-    sx.beginPath(); sx.moveTo(chx+4,chy); sx.lineTo(chx+4,chy-h*0.20); sx.stroke();
-    sx.beginPath(); sx.moveTo(chx+cw-4,chy); sx.lineTo(chx+cw-4,chy-h*0.20); sx.stroke();
-    sx.fillStyle="#b08a5c"; sx.fillRect(chx-2,chy-h*0.21,cw+4,7);
-    sx.fillStyle="#9a7448"; sx.fillRect(chx+2,chy-h*0.40,7,h*0.20);
-    sx.fillRect(chx+cw-9,chy-h*0.40,7,h*0.20);
-    sx.fillStyle="#b08a5c"; sx.fillRect(chx+2,chy-h*0.34,cw-4,6);
-    sx.fillRect(chx+2,chy-h*0.28,cw-4,6);
-    /* AK125 chip */
-    sx.fillStyle="rgba(42,33,24,0.72)"; sx.fillRect(w*0.03,h*0.05,w*0.27,h*0.13);
-    sx.fillStyle="#f6e3c8"; sx.font="700 "+Math.round(h*0.065)+"px Tahoma, Arial"; sx.textAlign="center"; sx.textBaseline="middle";
-    sx.fillText("Eng Amer Karim · AK125", w*0.165, h*0.115);
+    return list;
   }
-  function loop(ts){ drawScene(ts); requestAnimationFrame(loop); }
+  function compute(list){
+    var conn=0,dem=0,rows=[];
+    for(var i=0;i<list.length;i++){
+      var c=list[i],active=c.off?0:1;
+      conn+=c.w*active;
+      var d=c.w*c.df*active; dem+=d;
+      var I=c.w/(230*c.pf);
+      var brk=Math.max(6,nextBrk(I*1.25));
+      var cab=cableFor(brk);
+      var vd=(cab[2]*I*c.len)/1000/230*100;
+      rows.push({name:c.name,w:c.w,df:c.df,len:c.len,pf:c.pf,I:I,brk:brk,cab:cab[0],iz:cab[1],vd:vd,off:c.off,dem:d});
+    }
+    var Idem=dem/(230*0.95);
+    var mainB=nextBrk(Math.max(25,Idem*1.25));
+    var mainCab=cableFor(mainB);
+    var maxVd=0;for(var k=0;k<rows.length;k++){if(rows[k].vd>maxVd)maxVd=rows[k].vd;}
+    return {conn:conn,dem:dem,Idem:Idem,mainB:mainB,mainCab:mainCab[0],rows:rows,maxVd:maxVd};
+  }
+  function paint(){
+    var list=read(),r=compute(list);
+    $("oConn").innerHTML=ar(r.conn/1000,2)+'<span class="u"> ك.و</span>';
+    $("oDem").innerHTML=ar(r.dem/1000,2)+'<span class="u"> ك.و</span>';
+    $("oI").innerHTML=ar(r.Idem,1)+'<span class="u"> أمبير</span>';
+    $("oMain").innerHTML=ar(r.mainB,0)+'<span class="u"> أمبير · كابل '+ar(r.mainCab,1)+' مم²</span>';
 
-  buildColors(); render(); requestAnimationFrame(loop);
-  window.addEventListener("resize",function(){ render(); drawScene(performance.now()); });
+    var html="";
+    for(var i=0;i<r.rows.length;i++){
+      var x=r.rows[i];
+      var state,cls;
+      if(x.off){state="مفصولة يدويًا";cls="";}
+      else if(x.vd>5){state="هبوط جهد عالي";cls="bad";}
+      else if(x.vd>3){state="مقبول — قريب من الحد";cls="";}
+      else {state="سليم";cls="ok";}
+      html+="<tr><td class='cname'>"+x.name+"</td><td>"+ar(x.I,1)+" A</td><td>"+ar(x.brk,0)+" A</td><td>"+ar(x.cab,1)+" مم²</td><td>"+ar(x.vd,2)+"٪</td><td class='"+cls+"'>"+state+"</td></tr>";
+    }
+    $("detailRows").innerHTML=html;
 
-  window.__lawha={notes:load,errors:errs,
-    add:function(body,color){ var a=load(); a.push({id:"n"+Date.now()+Math.floor(Math.random()*999),body:body,c:color||COLORS[0],x:0.1,y:0.1,r:0,t:Date.now()}); save(a); render(); return a.length; },
-    move:function(id,x,y){ var a=load(); for(var i=0;i<a.length;i++) if(a[i].id===id){ a[i].x=x; a[i].y=y; } save(a); render(); },
-    remove:remove, clearAll:function(){ save([]); render(); }};
+    var over=r.Idem>r.mainB;
+    var nb=$("note");
+    if(over){
+      nb.className="note warn";
+      nb.textContent="تيار أقصى الطلب "+ar(r.Idem,1)+" أمبير أكبر من القاطع الرئيسي "+ar(r.mainB,0)+" أمبير. لازم تقاطع رئيسي أكبر أو توزيع الأحمال على أكتر من خط.";
+    } else {
+      nb.className="note";
+      nb.textContent="أقصى طلب "+ar(r.dem/1000,2)+" كيلوواط على قاطع رئيسي "+ar(r.mainB,0)+" أمبير وكابل "+ar(r.mainCab,1)+" مم². أعلى هبوط جهد في الدوائر "+ar(r.maxVd,2)+"٪.";
+    }
+
+    var brks=document.querySelectorAll(".brk");
+    for(var b=0;b<brks.length;b++){
+      var idx=+brks[b].getAttribute("data-i");
+      var row=r.rows[idx];
+      brks[b].querySelector(".n").textContent=ar(row.brk,0);
+      brks[b].classList.toggle("off",!!row.off);
+      brks[b].style.opacity=row.off?0.55:1;
+    }
+    $("mainLabel").textContent=ar(r.mainB,0)+"A";
+    $("mainLev").style.background=over?"#ef5b5b":"#3fcf8e";
+    var pct=Math.min(100,(r.Idem/r.mainB)*100);
+    $("ampFill").style.width=pct.toFixed(1)+"%";
+    $("ampFill").className=over?"hot":"";
+    $("ampTxt").textContent=r.Idem.toFixed(1)+" / "+r.mainB+" A";
+
+    window.__lawha={circuits:list.map(function(c){return {name:c.name,w:c.w,df:c.df,len:c.len,pf:c.pf,off:c.off};}),
+      out:{conn:r.conn,dem:r.dem,Idem:r.Idem,mainB:r.mainB,mainCab:r.mainCab,maxVd:r.maxVd,
+      rows:r.rows.map(function(x){return {name:x.name,I:x.I,brk:x.brk,cab:x.cab,vd:x.vd};})}};
+  }
+
+  var PRESETS={
+    flat:{w:[300,1200,2000,0,2000,800],d:[1,.6,.8,.9,1,.7],l:[25,20,18,22,15,16],p:[1,.95,.95,.9,1,.9]},
+    ac:{w:[300,1500,2000,3600,2000,800],d:[1,.6,.8,.9,1,.7],l:[25,20,18,24,15,16],p:[1,.95,.95,.9,1,.9]},
+    small:{w:[200,900,1500,0,1500,0],d:[1,.6,.7,.9,1,.7],l:[18,15,14,18,12,12],p:[1,.95,.95,.9,1,.9]},
+    villa:{w:[900,3000,4000,5400,3000,2000],d:[1,.6,.8,.9,1,.7],l:[40,35,30,35,25,28],p:[1,.95,.95,.9,1,.9]}
+  };
+  function applyPreset(k){
+    var p=PRESETS[k];if(!p)return;
+    for(var i=0;i<6;i++){
+      $("w"+i).value=p.w[i];$("d"+i).value=p.d[i];$("l"+i).value=p.l[i];$("p"+i).value=p.p[i];
+    }
+    off=[false,false,false,false,false,false];
+    var bs=document.querySelectorAll("#presets button");
+    for(var j=0;j<bs.length;j++){bs[j].classList.toggle("on",bs[j].getAttribute("data-p")===k);}
+    paint();
+  }
+
+  var ac=null,sndOn=false,lastBeep=0;
+  function beep(freq,dur){
+    if(!sndOn)return;
+    var now=Date.now();if(now-lastBeep<90)return;lastBeep=now;
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.type="square";o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.05,ac.currentTime+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+(dur||0.16));
+      o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(dur||0.16)+0.02);
+    }catch(e){}
+  }
+  var btn=$("sndBtn");
+  btn.addEventListener("click",function(){
+    sndOn=!sndOn;
+    btn.setAttribute("aria-pressed",sndOn?"true":"false");
+    btn.textContent="الصوت: "+(sndOn?"شغال":"مقفول");
+    if(sndOn)beep(700,0.18);
+  });
+
+  for(var i=0;i<6;i++){
+    (function(i){
+      $("w"+i).addEventListener("input",function(){paint();beep(480,0.07);});
+      $("l"+i).addEventListener("input",function(){paint();});
+      $("d"+i).addEventListener("change",paint);
+      $("p"+i).addEventListener("change",paint);
+    })(i);
+  }
+  var brks=document.querySelectorAll(".brk");
+  for(var b=0;b<brks.length;b++){
+    brks[b].addEventListener("click",function(){
+      var i=+this.getAttribute("data-i");
+      off[i]=!off[i];
+      paint();
+      beep(off[i]?300:820,0.2);
+    });
+  }
+  var ps=document.querySelectorAll("#presets button");
+  for(var j=0;j<ps.length;j++){
+    ps[j].addEventListener("click",function(){applyPreset(this.getAttribute("data-p"));beep(760,0.2);});
+  }
+  paint();
 })();
 </script>
 </body>
